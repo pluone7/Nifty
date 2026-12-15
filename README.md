@@ -14,3 +14,9 @@
 
 The file is split because GitHub limits files to 100 MB.
 Data is derived from a Dhan Data API subscription. Check Dhan's terms before redistributing.
+
+## Monthly options and the weekly-vs-monthly table
+
+- `NIFTY_MONTH1.csv.gz`: NIFTY nearest monthly expiry, 1-minute, at-the-money call and put (a rolling ATM series, so the strike moves with spot). Same columns as the weekly file. 369,552 rows, 16 Dec 2024 to 11 Dec 2026. Source: Dhan rollingoption API (expiryFlag MONTH, ATM).
+- `NIFTY_WEEK_VS_MONTH.csv.gz`: one row per minute (183,841 rows) joining the weekly and monthly series: spot, weekly and monthly OI, PCR for each, the weekly/monthly PCR gap (`pcr_gap`), the 15-minute OI states and the forward moves `f15`, `f30`.
+- Caveat: the PCR gap is read at the ATM strike, so it jumps when the ATM strike steps (about 95% of large jumps coincide with a strike step).
